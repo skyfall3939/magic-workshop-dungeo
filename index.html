@@ -305,7 +305,7 @@ else{let absorbed=0;for(const m of D.en){if(m.famSummon&&m.hp>0&&!m.gone){absorb
 function wvStep(e,p,dt){const w=e.wv;D.fn=D.fn||[];w.t-=dt;
 if(w.n<3&&w.t<=0){w.n++;w.t=.9;D.fn.push({x:e.x,y:e.y,a:Math.atan2(p.y-e.y,p.x-e.x),h:.5,t:.7,t0:.7,r:0,v:800,w:70,life:1.9,dm:w.bd*2,hit:0})}
 else if(w.n>=3&&!D.fn.some(q=>q.t>0||q.life>0)){const R=D.rm;D.mn=[];for(let n=0;n<10;n++)for(let t=0;t<40;t++){const x=rnd(R.x0,R.x1),y=rnd(R.y0,R.y1);if(hitW(x,y,20)||Math.hypot(x-p.x,y-p.y)<120)continue;D.mn.push({x,y,life:14,tr:46,R:224,dm:w.bd*2.4,c:COL.fire});break}
-e.wv=null;e.hold=0;e.cd=1.6;e.tm=2}}
+e.wv=null;e.hold=0;e.cd=1.6;e.tm=2;e.ig=2}}
 function gbStep(dt){const g=D.gb;if(!g)return;const p=D.p;g.t-=dt;if(g.t<=0&&g.n<12){g.n++;g.t=.22;g.a+=2.4+Math.random()*.8;const R=460,bx=p.x+Math.cos(g.a)*R,by=p.y+Math.sin(g.a)*R;D.bm=D.bm||[];D.bm.push({segs:[[bx,by,Math.atan2(p.y-by,p.x-bx),R*2]],w:.5,t:.25,h:0,dmg:g.bd*2.2,el:'light',st:null})}if(g.n>=12)D.gb=null}
 function rgStep(dt){if(!D.rg)return;const p=D.p;for(const g of D.rg){if(g.t>0){g.t-=dt;if(g.t<=0){g.fl=.35;const d=Math.hypot(p.x-g.x,p.y-g.y);if(d+p.r>g.r0&&d-p.r<g.r1)dmgP(g.dm,{x:g.x,y:g.y,el:'earth'},350)}}else if(g.fl>0)g.fl-=dt}D.rg=D.rg.filter(g=>g.t>0||g.fl>0)}
 function fnStep(dt){if(!D.fn)return;const p=D.p;for(const f of D.fn){if(f.t>0){f.t-=dt;continue}f.r+=f.v*dt;f.life-=dt;
@@ -326,9 +326,10 @@ if(e.wv){wvStep(e,p,dt);return}
 const un=[.75,.5,.25].filter(t=>q<t).length;let fr=-1;
 if(un>(e.un||0)){e.un=un;fr=un-1;if(el=='dark'&&fr==2&&e.darkHealUsed)fr=-1;e.spt=10}
 else if(un>0&&e.spt<=0){if(el=='dark'){const pool=un>=3?(e.darkHealUsed?[0,1]:[0,1,2]):Array.from({length:un},(_,i)=>i);e.rot=((e.rot==null?-1:e.rot)+1)%pool.length;fr=pool[e.rot]}else{e.rot=((e.rot==null?-1:e.rot)+1)%un;fr=e.rot}e.spt=10}
-if(fr>=0){famSp(el,fr,e,p,H);e.cd=1.6;e.tm=2;return}
+if(fr>=0){famSp(el,fr,e,p,H);e.cd=1.6;e.tm=2;e.ig=2;return}
 if(el=='fire'){if(e.cd<=0){e.cd=1.3;if(D.mn.length<10){const nr=Math.random()<.4,x=nr?p.x+rnd(-380,380):rnd(R.x0,R.x1),y=nr?p.y+rnd(-380,380):rnd(R.y0,R.y1);if(!hitW(x,y,20))D.mn.push({x,y,life:14,tr:46,R:224,dm:bd*2.4,c:col})}}
-if(e.tm<=0){e.tm=1.8;H.aim(3,.22,340,bd*.8,{st:'fire',col,big:1})}}
+if(e.tm<=0){e.tm=1.8;H.aim(3,.22,340,bd*.8,{st:'fire',col,big:1})}
+e.ig=(e.ig==null?2.4:e.ig)-dt*mv;if(e.ig<=0){e.ig=2.4;for(let i=0;i<3;i++)H.hz(p.x+rnd(-140,140),p.y+rnd(-140,140),80,.9,bd*1.5,4);H.aim(3,.3,260,bd*.8,{st:'fire'})}}
 else if(el=='ice'){if(!e.orbs){e.orbs=1;for(let i=0;i<3;i++)D.hz.push({x:e.x,y:e.y,r:34,t:.5,t0:.5,dm:0,l:1e9,c:col,orb:{bid:e.id,cx:e.x,cy:e.y,a:0,R:130,k:i*2.094}})}
 if(e.cd<=0){e.cd=2.4;H.aim(2,.22,380,bd*.8,{st:'ice',col})}
 e.dtm=(e.dtm==null?7:e.dtm)-dt;if(e.dtm<=0){e.dtm=11;H.dash(3);return}}
