@@ -69,7 +69,36 @@ const ROMAN_DPS=3000; /* 「ロマンの行く末」の達成に必要な、試�
 const ACH=[['k1','初陣','敵を1体倒す',s=>s.kills>=1],['k100','狩人','敵を100体倒す',s=>s.kills>=100],['f5','探索者','5層に到達する',s=>s.floor>=5],['f15','深層へ','15層に到達する',s=>s.floor>=15],['f30','最深部','30層に到達する',s=>s.floor>=30],['b1','ボス撃破','ボスを倒す',s=>s.boss>=1],['b6','ボスハンター','ボスを6体倒す',s=>s.boss>=6],['clr','踏破','30層のボスを倒して階段に着く',s=>s.clear],['c1','魔法使い','魔法を1つ作る',s=>s.crafted>=1],['c10','魔法工房','魔法を10個作る',s=>s.crafted>=10],['cmb','組み合わせ','形状の組み合わせ魔法を作る',s=>s.combo>=1],['ext','極大','極大の威力エッセンスで魔法を作る',s=>s.ext>=1],['gls','ガラスの魔法','無属性魔法を作る',s=>s.glass>=1],['wal','壁砕き','壁を壊す',s=>s.walls>=1],['sd','自爆','自爆技を使う',s=>s.sd>=1],['die','七転び八起き','倒される',s=>s.deaths>=1],['rsh','ボスラッシュ踏破','ボスラッシュで全てのボスを倒す',s=>s.rush],['fam1','精霊の眷属','精霊の眷属を倒す',s=>s.fk&&Object.keys(s.fk).length>=1],['fam6','六精霊','6属性すべての眷属を倒す',s=>s.fk&&Object.keys(s.fk).length>=6],['all','蒐集家','全種類のエッセンスを入手する',s=>Object.keys(s.seen).length>=EL.length+SH.length+PW.length],
 ['mage','大魔術師','魔法を100個作る',s=>s.crafted>=100],['spd','疾風','試射場で530以上の速度を出す',s=>(s.spd||0)>=530],['king','王を倒す者','魔術の王を倒す',s=>!!s.king],['alc','錬金術師','装備品を作る',s=>(s.eqc||0)>=1],['rom','ロマンの行く末','理論上最高火力を出す',s=>(s.dps||0)>=ROMAN_DPS],['bnd','縛りプレイ','3つ以上の精霊の縛りを同時に受ける',s=>(s.cmax||0)>=3]];
 function chk(){for(const k in G.own)if(G.own[k]>0)A.st.seen[k]=1;A.st.cmax=Math.max(A.st.cmax||0,Object.keys(A.cu||{}).filter(k=>A.cu[k]).length);let n=0;for(const[id,nm,ds,f]of ACH)if(!A.got[id]&&f(A.st)){A.got[id]=1;n=nm;let rw='';const pool=Object.keys(ITM).filter(x=>x!='dede'&&!A.items.includes(x));if(pool.length){const it=pool[Math.random()*pool.length|0];A.items.push(it);rw='　報酬：'+ITM[it][0]}if(D)toast('実績解除：'+nm+rw);else msgH='【実績解除：'+nm+rw+'】'}if(n)try{localStorage.setItem('dmg_ach',JSON.stringify(A))}catch(e){}}
-const FR=['拾った者へ。私は魔法の研究をしている者だ。この切れ端は、書ける時に書き残している。','私はもう長くない。だから、研究の内容を後の世に残しておこうと思う。','私の使う魔法は、少し変わっているらしい。王はそれを聞きつけ、私を城に呼んだ。','王の命令は、不老不死の魔法を作れ、というものだった。','私は断った。生き物が死ぬのは理だ。魔法で覆せるものではない。不可能なのだ。','真実を告げた私に、王は怒った。私は身を追われる者となった。','逃げ込んだ先が、このダンジョンだった。ここで知ったことを順に書いていく。','ダンジョンには、昔に取り込んだものの「写し」を、宝箱に入れる仕組みがある。','宝箱の中身は本物ではなく、コピーだ。だが、コピーでも魔法の素にはなる。','エッセンスとは、自然や事象が、ダンジョンの中で形を取ったものだ。','炎、氷、雷、地、光。属性とは、世界に存在する自然環境の要約だと私は考えている。','どの属性も、現世の情報を基に形を取っている。ダンジョンは、見たことのあるものしか写せない。','打ち消し合う属性があるのも、世界の理を写しているからだろう。炎と氷、雷と地。','ところが、ダンジョンの奥には、現世には存在しない自然がある。','私は、それをエッセンスにできないかと考えた。現世にないものを、魔法の素にするのだ。','何度も失敗した。形にならず、消えていくだけの日々が続いた。','そして、ようやく一つだけ作れた。属性エッセンス『闇』だ。これから、ダンジョンの宝箱に時折入るだろう。','闇は、当てたものの生命を吸い取る。身にまとえば、気配を消せるようだ。','研究所には、これまで作った魔法のすべてが残してある。それが、私の人生だった。','風の噂に聞いた。王は私の研究所を荒らし、あった魔法をすべてダンジョンに捨てたそうだ。','書き残した切れ端も、ダンジョンが写し取ってしまったらしい。ダンジョンを一度踏破するたびに、十枚ずつ、宝箱の中に紛れ込むようになるだろう。ただし、ごくまれにしか見つからない。気長に探してほしい。','魔法は力そのものだ。ダンジョンは、捨てられた魔法を取り込み、写し続けた。そのせいで、ダンジョンの奥底に、魔法の具現化のような怪物が生まれてしまった。','あれは、ダンジョンの底に居座っている。動かないうちは、まだいい。','どうか、化物がダンジョンから出てくる前に、倒してほしい。','普通の攻撃は通らないだろう。あれは、魔法そのものなのだから。','闇を含めた、すべての属性を合わせた魔法なら、攻撃が通るだろう。','動いていないのなら、30番のダンジョンの31階層にいるはずだ。','30階層の主を倒せば、床が抜け、その下へ落ちるという。覚悟して進んでほしい。','この切れ端が、誰かに届くことを願っている。…頼んだぞ。','これを読めているということは、あの怪物を倒したのか。ありがとう。お礼ではないが、12番のダンジョンの8階層にいる動かない敵に、全属性の魔法を当ててみてくれ。隠し部屋が開く。'];
+const FR=['研究所にて。新しい日記帳を買った。表紙が硬くて、とても書きにくい。三日坊主にならないよう、書ける時だけ書くことにする。',
+'朝から、実験室の天井が雨漏りしている。大家に言ったら、「魔法で直せ」と返された。魔法使いを何だと思っているのか。',
+'昼食は、固いパンと昨日のスープだった。魔法で温めたら、スープが沸騰して天井まで飛んだ。雨漏りの隣に、もう一つシミができた。',
+'隣の呪文屋が、夜中に安売りの口上を練習している。壁越しに、全部聞こえる。おかげで、「今ならもう一つ」の部分だけ、完璧に覚えてしまった。',
+'魔法陣を描いていたら、猫が真ん中に座り込んだ。そのまま三時間、動かなかった。陣は、猫の毛だらけになった。猫は満足そうだった。',
+'魔法の失敗で、鍋が一晩中踊った。静かにさせるのに、夜明けまでかかった。鍋は、まだ少し機嫌が悪い。',
+'研究費を頼みに、役所へ行った。担当の役人は、魔法より火の用心の話ばかりしていた。収穫は、出されたお茶だけだった。うまいお茶だった。',
+'本の読みすぎで、目が痛い。眼鏡を新しくしたが、度が合わず、文字が二重に見える。二倍読めると思えば、悪くない…と思いたい。',
+'試しに作った灯りの魔法が、思ったより明るかった。猫が逃げて、三日帰ってこなかった。灯りは、弱めに作り直した。',
+'屋根裏で、祖父の古い巻物を見つけた。最後に「後世に残すな」と書いてあった。読んでしまったが、まあ、良いだろう。内容は、半分も分からなかった。',
+'腰が痛い。長く座りすぎたらしい。立ち机を作ってみたが、今度は足が痛い。魔法使いの体は、もう少し丈夫に作ってほしかった。',
+'近所の子供が、魔法を見せてくれと来た。小さな火を出してやったら、「それだけ？」と言われた。しばらく、立ち直れそうにない。',
+'書きかけの論文が、風で飛んだ。拾い集めたが、順番が分からなくなった。三日分の仕事が、消えた。窓を閉めなかった私が悪い。',
+'行きつけのお茶の店が、閉まっていた。「店主は旅に出た」と貼り紙があった。羨ましい限りだ。私も、旅に出てみたい。',
+'今日は、何も起きなかった。珍しいことだ。研究も進まなかったが、たまには、こういう日も良い。',
+'城から使いが来た。王が、私の魔法の話を聞きたいらしい。断る理由を考えたが、一つも思いつかなかった。',
+'城へ行った。王は、不老不死の魔法を作れと言う。生き物が死ぬのは理だ。そう答えたが、王は笑わなかった。',
+'帰り道、兵士が三人、ついて来た。偶然だと思いたい。家まで、ついて来なければ、だが。',
+'研究所に戻ると、扉の鍵が壊されていた。何も盗まれていないのが、かえって不気味だ。猫だけが、いつも通りだった。',
+'荷物をまとめている。魔法の記録と、愛用のペンと、残りのお茶。猫は連れていけないので、隣の呪文屋に預けた。夜中の口上が、少しは静かになるだろう。',
+'拾った者へ。この日記は、ダンジョンに置いていく。ダンジョンは、見たものを写し取る。だから、この日記も、ダンジョンを踏破したり、探索していれば、宝箱から稀に見つかるだろう。',
+'私は、もう長くない。逃げ込んだこのダンジョンで、残りの時間を使うつもりだ。ここで知ったことを、順に書いていく。',
+'宝箱の中身は、本物ではなくコピーだ。だが、コピーでも魔法の素にはなる。エッセンスとは、自然や事象が、ダンジョンの中で形を取ったものだ。',
+'炎、氷、雷、地、光。属性とは、世界の自然環境の要約だと思う。ダンジョンは、見たことのあるものしか写せない。炎と氷、雷と地が打ち消し合うのも、世界の理を写しているからだろう。',
+'風の噂に聞いた。王は私の研究所を荒らし、あった魔法をすべてダンジョンに捨てたそうだ。猫は、無事だろうか。',
+'もう一つ。ダンジョンの奥には、現世にない自然がある。私はそれを形にして、属性エッセンス『闇』を作った。',
+'『闇』のエッセンスのおかげで、他の魔法使いには作れない魔法を作れる。だが、そのせいで、強欲な王に目をつけられてしまった。',
+'魔法は力そのものだ。ダンジョンは、捨てられた魔法を取り込み、写し続けた。そのせいで、ダンジョンの奥底に、魔法の具現化のような怪物が生まれてしまった。動かないうちは、まだいい。',
+'この日記を読んでいる者へ。あの怪物は、普通の魔法では傷一つつけられ無い。しかし、全ての属性を混ぜた魔法なら攻撃出来るだろう。もしアレを倒してくれるのなら、30番のダンジョンの最奥に行くと良い。…頼んだぞ。',
+'これを読めているということは、あの怪物を倒したのか。ありがとう。お礼ではないが、12番のダンジョンの8階層にいる動かない敵に、全属性の魔法を当ててみてくれ。隠し部屋が開く。'];
 const SPH='精霊のメモ：この世界の六つの属性には、それぞれ精霊が宿っている。隠し部屋の六つのポータルは、精霊への道だ。その属性のエッセンスと魔法を捧げれば、精霊は眷属を遣わし、あなたの力を試すだろう。';
 const ITM={doll:['身代わり人形','一度だけ死亡した時にHP50・MP50で復活する（復活で壊れる）'],skate:['ローラーブレード','通常より速く動けるが、急に止まれず、急に動き出せない（地属性のスタンでも止まらない）'],kanga:['カンガルーの金袋','宝箱から、たまにエッセンスが2つ出る'],mail:['鎖帽子','被ダメージ0.75倍。ただし地属性の相手には被ダメージ2倍'],wand:['壊れた魔法の杖','1分に1回、マジックシートの魔法がランダムでMP消費なしで発動する（発動中なら後回し）'],magnet:['ネオジム磁石','周囲のドロップを引き寄せる。鎖帽子と一緒だと移動速度が落ちる'],pow:['闘士の腕輪','与ダメージ1.2倍。ただし光属性の相手には与ダメージ0.9倍'],sixth:['六本目の指','魔法をもう一つ装備できる（装備枠+1）。その代わり、魔法の発動を取りやめることができない（ダンジョンの魔法選択で、真下の「やめる」が6つ目の魔法になる）'],hg:['魔力の砂時計','魔法のクールタイムが半分になる。ただし消費MPが1.1倍になる'],regen:['癒しの指輪','HPが少しずつ自動回復する'],coin:['幸運のコイン','敵を倒した時、ドロップ品が追加で出ることがある'],mana:['魔力循環の指輪','MPの自然回復が1.5倍になる。ただし残りMPが5以下になると爆発して死亡する'],dede:['デデキントカット','【デバッグ用】HP・MPが減らない／移動が速い／与ダメージ3倍']};
 const eqOn=id=>A.eqp&&A.eqp.includes(id),eqMul=s=>eqOn('mail')?((s&&s.el==='earth')?2:.75):1;
@@ -91,7 +120,8 @@ else{box(`<h2>${ITM[CF.id][0]}を作る</h2><p class=mu>捧げる魔法を2つ�
 function cfPick(id){CF.id=id;CF.sel=[];cfUI()}
 function cfTog(id){const i=CF.sel.indexOf(id);if(i>=0)CF.sel.splice(i,1);else if(CF.sel.length<2)CF.sel.push(id);cfUI()}
 function cfMake(){const id=CF.id;if(!id||CF.sel.length!=2||G.shards<10)return;const ne=needE(id);if(!Object.entries(ne).every(([k,n])=>(G.own[k]||0)>=n))return;G.shards-=10;for(const[k,n]of Object.entries(ne))G.own[k]-=n;G.sheet=G.sheet.filter(s=>!CF.sel.includes(s.id));G.equip=G.equip.filter(x=>!CF.sel.includes(x));A.items.push(id);A.st.eqc=(A.st.eqc||0)+1;chk();CF={id:null,sel:[]};resume();toast('装備品を作った：'+ITM[id][0]+'（引き出しで装備）')}
-const FRORD=[21,...Array.from({length:20},(_,i)=>i+1),...Array.from({length:8},(_,i)=>i+22)],FRP=.05,frQuota=()=>Math.min(30,10*(A.clears!=null?A.clears:Object.keys(A.cl||{}).length));
+const fgCnt=()=>A.fr.filter(x=>x!=30).length;
+const FRORD=[21,2,10,15,22,6,1,4,26,27, 3,23,19,18,9,8,5,24,16,17, 7,11,12,13,14,20,25,28,29],FRP=.05,frQuota=()=>Math.min(30,10*(A.clears!=null?A.clears:Object.keys(A.cl||{}).length));
 function clearDn(n){if(A.clears==null)A.clears=Object.keys(A.cl||{}).length;A.clears++;if(n<=30)A.cl[n]=1;chk()}
 function drawer(){const n=A.fr.length;box(`<h2>引き出し <small class=mu>${n}/30</small></h2>${eqHtml()}<p class=mu>拾ったメモの切れ端。</p>${FR.map((t,i)=>A.fr.includes(i+1)?`<div class=sp><b style="min-width:30px">${i+1}</b><span style="flex:1">${t}</span></div>`:`<div class=sp style="opacity:.4"><b style="min-width:30px">${i+1}</b><span class=mu>？？？</span></div>`).join('')}${A.sph?`<div class=sp><b style="min-width:30px">＊</b><span style="flex:1">${SPH}</span></div>`:''}<div class=row><button onclick="home()">戻る</button></div>`)}
 function help(){box(`<h2>遊び方</h2>
@@ -158,7 +188,7 @@ box(`<h2>魔法陣 <small class=mu>欠片 ${G.shards}</small></h2><div class=cw>
 <g class=rg style="transform-origin:50px 50px;animation:sp 60s linear infinite"><circle cx=50 cy=50 r=43 stroke-dasharray="1.5 2.5" opacity=.7 /></g></svg>
 ${CR.slots.map((x,i)=>{const[px,py]=POS(i);return`<div class=ms data-i=${i} ${x?`onpointerdown="dragStart(event,CR.slots[${i}],${i})"`:''} style="left:${px}%;top:${py}%;${x?`border-color:${colK(x)};color:${colK(x)}`:'color:#6a728c'}">${x?N[x]:'空'}</div>`}).join('')}</div>
 <div style="flex:1;min-width:260px"><p class=mu>エッセンスを六角の枠へドラッグ（タップで空き枠へ）。置いたものは作成時に消費されます。枠をタップで外す。強力なエッセンスほど欠片が必要。</p>
-${pal('属性',EL.filter(k=>k!='dark'||G.own.dark>0||A.fr.includes(17)))}${pal('形状',SH)}${pal('威力',PW)}<p class=mu>${m||''}${any?nameOf(CR.slots)+'　'+desc(CR.slots)+`　${mpt(a)}`:'枠にエッセンスを置いてください'}</p>
+${pal('属性',EL.filter(k=>k!='dark'||G.own.dark>0||A.fr.includes(26)))}${pal('形状',SH)}${pal('威力',PW)}<p class=mu>${m||''}${any?nameOf(CR.slots)+'　'+desc(CR.slots)+`　${mpt(a)}`:'枠にエッセンスを置いてください'}</p>
 <div class=row><button class=pri onclick="mkSpell()" ${ok?'':'disabled'}>作成（欠片 ${a.cost}）</button><button onclick="home()">戻る</button></div></div></div>`)}
 let DR=null;
 function dragStart(e,k,from){try{e.target.releasePointerCapture(e.pointerId)}catch(_){}e.preventDefault();
@@ -348,7 +378,7 @@ if(e.bt>=11){famAI(e,p,dt,d,k,f,{sh,ring,aim,hz,fw,bk,bd,dash,tp});return}
 if(T==0){fw(65);if(e.cd<=0){e.cd=2.2;if(++e.bn%3==0)ring(14,200,bd,0);else dash(.7)}}
 else if(T==1){if(d>350)fw(35);if(e.tm<=0){e.tm=.15;e.an=(e.an||0)+.45;sh(e.an,230,bd*.7);sh(e.an+3.14,230,bd*.7)}if(e.cd<=0){e.cd=3.5;aim(5,.2,300,bd)}
 const q=e.hp/e.mx;if(q<.3){e.ss=(e.ss||0)-dt;if(e.ss<=0){e.ss=q<.1?.5:2.2;for(let i=0;i<(q<.1?2:1);i++)star()}}}
-else if(T==2){const dk=A.fr.includes(17),oo=dk?{dk:1,col:COL.dark}:undefined,lo=e.hp<e.mx*.3;if(d<300)bk(70);else if(d>450)fw(50);if(e.cd<=0){e.cd=2.2;aim(3,.25,240,bd,oo)}
+else if(T==2){const dk=A.fr.includes(26),oo=dk?{dk:1,col:COL.dark}:undefined,lo=e.hp<e.mx*.3;if(d<300)bk(70);else if(d>450)fw(50);if(e.cd<=0){e.cd=2.2;aim(3,.25,240,bd,oo)}
 if(e.tm<=0){e.tm=7;for(let i=0;i<(lo?4:2);i++)if(D.en.length<(lo?11:7)){const m=newEn('wander',e.x+rnd(-90,90),e.y+rnd(-90,90));m.own=e.id;if(dk)m.el='dark';if(lo)m.rgn=1;D.en.push(m)}}}
 else if(T==3){const sd=Math.max(.3,Math.min(1.5,.3+1.2*(f-5)/25));fw(30);if(e.cd<=0){e.cd=sd+.8;hz(p.x,p.y,70,1,bd*2.2,0,sd);hz(p.x+rnd(-160,160),p.y+rnd(-160,160),70,1.2,bd*2.2,0,sd);if(((e.mc=(e.mc||0)+1))>=3){e.mc=0;e.cd+=Math.max(0,Math.min(2,2*(30-f)/27))}}if(e.tm<=0){e.tm=5;ring(12,180,bd)}}
 else if(T==4){const gs=D.en.filter(x=>x.ty=='ghost');
@@ -467,12 +497,12 @@ else if(t=='a'){for(const e of D.en)if(dist(e,p)<50*f.sp.a.sc+e.r&&gap(f,e,.4))s
 D.fx=D.fx.filter(f=>f.life>0);
 D.dr=D.dr.filter(d=>{if(dist(d,p)>30)return 1;if(d.k=='s')G.shards+=d.v;else if(d.k=='m')p.mp=Math.min(C.mp,p.mp+C.mpr);else p.hp=Math.min(C.hp,p.hp+C.heal);return 0});
 D.ch=D.ch.filter(c=>{if(dist(c,p)>34)return 1;if(c.sp){A.sph=1;chk();toast('精霊のメモを手に入れた…（引き出しを確認）');return 0}
-if(c.gold){const pool=Object.keys(ITM).filter(x=>x!='dede'&&!A.items.includes(x));if(pool.length){const id=pool[Math.random()*pool.length|0];A.items.push(id);toast('装備品を手に入れた：'+ITM[id][0]+'（引き出しで装備）')}else{for(let i=0;i<3;i++){const g3=[EL.filter(x=>x!='dark'),SH,PW][Math.random()*3|0],k3=g3[Math.random()*g3.length|0];G.own[k3]=(G.own[k3]||0)+1}toast('金色の宝箱：エッセンス×3')}return 0}const g=[EL.filter(x=>x!='dark'),SH,PW][Math.random()*3|0];let k=g[Math.random()*g.length|0];if(A.fr.includes(17)&&Math.random()<.12)k='dark';G.own[k]=(G.own[k]||0)+1;toast('エッセンス入手：'+N[k]);if(!D.rush&&!D.sec&&!D.lab&&A.fr.length<frQuota()&&FRORD.some(i=>!A.fr.includes(i))&&Math.random()<FRP){A.fr.push(FRORD.find(i=>!A.fr.includes(i)));toast('エッセンス入手：'+N[k]+'　＋メモの切れ端！')}if(eqOn('kanga')&&Math.random()<.25){const g2=[EL.filter(x=>x!='dark'),SH,PW][Math.random()*3|0],k2=g2[Math.random()*g2.length|0];G.own[k2]=(G.own[k2]||0)+1;toast('金袋の効果！もう一つ：'+N[k2])}return 0});
+if(c.gold){const pool=Object.keys(ITM).filter(x=>x!='dede'&&!A.items.includes(x));if(pool.length){const id=pool[Math.random()*pool.length|0];A.items.push(id);toast('装備品を手に入れた：'+ITM[id][0]+'（引き出しで装備）')}else{for(let i=0;i<3;i++){const g3=[EL.filter(x=>x!='dark'),SH,PW][Math.random()*3|0],k3=g3[Math.random()*g3.length|0];G.own[k3]=(G.own[k3]||0)+1}toast('金色の宝箱：エッセンス×3')}return 0}const g=[EL.filter(x=>x!='dark'||A.fr.includes(26)),SH,PW][Math.random()*3|0];let k=g[Math.random()*g.length|0];G.own[k]=(G.own[k]||0)+1;toast('エッセンス入手：'+N[k]);if(!D.rush&&!D.sec&&!D.lab&&fgCnt()<frQuota()&&FRORD.some(i=>!A.fr.includes(i))&&Math.random()<FRP){A.fr.push(FRORD.find(i=>!A.fr.includes(i)));toast('エッセンス入手：'+N[k]+'　＋メモの切れ端！')}if(eqOn('kanga')&&Math.random()<.25){const g2=[EL.filter(x=>x!='dark'),SH,PW][Math.random()*3|0],k2=g2[Math.random()*g2.length|0];G.own[k2]=(G.own[k2]||0)+1;toast('金袋の効果！もう一つ：'+N[k2])}return 0});
 if(D.dn==30&&D.f==30&&!D.rush&&!D.en.some(e=>e.ty=='boss')){if(!D.fall)toast('床が崩れる…！');D.fall=(D.fall||0)+dt;if(D.fall>1.6){D.fall=0;D.f=31;gen();return}}
 if(D.lab&&D.tb&&dist(D.tb,p)<44){craftOpen();return}
 if(D.lab&&D.sp)for(const q of D.sp)if(dist(q,p)<34){if(A.sp[q.k]){D.lab=0;D.fam=1+SPK.indexOf(q.k);D.f=30;D.pt2=null;D.sp=null;D.free=0;gen();return}offer(q.k);return}
 if(D.lab&&D.pt2&&dist(D.pt2,p)<36){D.lab=0;D.range=1;gen();return}if(D.range&&dist(D.st,p)<36){D.range=0;D.lab=1;D.free=0;gen();return}
-if(!D.en.some(e=>e.ty=='boss')&&dist(D.st,p)<36){if(D.fam){D.fam=0;D.lab=1;D.free=0;D.f=31;gen();return}if(D.lab){D.lab=0;D.free=0;D.pt2=null;D.f=31;gen();return}if(D.sec){return result('clear','隠し部屋：魔術の王を撃破')}if(D.f==31){clearDn(30);return result('clear','魔術の王を倒した！　引き出しを確認しよう')}if(D.dn==30&&D.f==30&&!D.rush){D.fall=0;D.f=31;gen();return}if(D.rush){if(++D.rs>=10){A.st.rush=1;chk();return result('clear','ボスラッシュ踏破！')}D.f=3*(D.rs+1);gen();return}if(D.f>=30){A.st.clear=1;clearDn(D.dn);return result('clear','【'+D.dn+'番のダンジョンをクリア】'+(A.fr.length<frQuota()?'（宝箱から、メモの切れ端が見つかるかもしれない…）':''))}D.f++;gen()}
+if(!D.en.some(e=>e.ty=='boss')&&dist(D.st,p)<36){if(D.fam){D.fam=0;D.lab=1;D.free=0;D.f=31;gen();return}if(D.lab){D.lab=0;D.free=0;D.pt2=null;D.f=31;gen();return}if(D.sec){return result('clear','隠し部屋：魔術の王を撃破')}if(D.f==31){clearDn(30);return result('clear','魔術の王を倒した！　引き出しを確認しよう')}if(D.dn==30&&D.f==30&&!D.rush){D.fall=0;D.f=31;gen();return}if(D.rush){if(++D.rs>=10){A.st.rush=1;chk();return result('clear','ボスラッシュ踏破！')}D.f=3*(D.rs+1);gen();return}if(D.f>=30){A.st.clear=1;clearDn(D.dn);return result('clear','【'+D.dn+'番のダンジョンをクリア】'+(fgCnt()<frQuota()?'（宝箱から、メモの切れ端が見つかるかもしれない…）':''))}D.f++;gen()}
 if(eqOn('dede')){p.hp=C.hp;p.mp=C.mp}if(p.hp<=0&&D.iv>0)p.hp=1;
 if(p.hp<=0&&eqOn('doll')){A.eqp=A.eqp.filter(x=>x!='doll');A.items=A.items.filter(x=>x!='doll');p.hp=50;p.mp=50;D.iv=2;toast('身代わり人形が砕けた！')}
 if(p.hp<=0)D.dyT=.2}
