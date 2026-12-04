@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>魔法工房とダンジョン（プロトタイプ）</title>
-<style>
+<style>#fl::placeholder{color:#888;opacity:1}
 :root{--bg:#14161f;--pn:#1d2130;--tx:#ece8dc;--mu:#939bb0;--ac:#e0b45a;--bd:#343c56;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:none;touch-action:none}
@@ -36,7 +36,7 @@ const EL=['fire','ice','thunder','earth','light','dark'],SH=['beam','reflect','o
 /* 【AI提案・仮値】仕様書で未確定の数値。確定したらここを差し替える */
 const C={get hp(){try{return(A.cu&&A.cu.dark)?70:100}catch(e){return 100}},mp:100,regen:1.5,base:10,dur:{fire:3,ice:3,thunder:4,earth:1},cap:8,
 sc:{beam:3,reflect:4,orbit:2,place:3,fan:3,enchant:3,scatter:2,explode:4,homing:4,delay:3},aim:{straight:1,beam:1,reflect:1,fan:1,scatter:1,explode:1,homing:1,'beam+homing':1,'explode+homing':1,'beam+scatter':1,'beam+fan':1,'beam+reflect':1,delay:1,'delay+beam':1,'delay+scatter':1,'delay+reflect':1,'delay+explode':1,'delay+homing':1,'orbit+fan':1,'scatter+homing':1,'beam+explode':1,'fan+place':1,'scatter+reflect':1,'scatter+explode':1,'fan+scatter':1},
-heal:25,upC:60,upR:.1,chests:3,cd:3,mpr:25,durMul:[1,1,1.4,1.8]};
+heal:25,upC:60,upR:.2,chests:3,cd:3,mpr:25,durMul:[1,1,1.4,1.8]};
 const CB=[['scatter','reflect'],['scatter','explode'],['place','explode'],['enchant','explode'],['orbit','scatter'],['fan','scatter'],['orbit','place'],['beam','homing'],['explode','homing'],['beam','scatter'],['enchant','reflect'],['beam','fan'],['beam','reflect'],['enchant','homing'],['orbit','fan'],['delay','beam'],['delay','scatter'],['delay','reflect'],['delay','explode'],['delay','homing'],['scatter','homing'],['beam','explode'],['fan','place'],['delay','orbit']];
 const cst=x=>x=='dark'?6:EL.includes(x)?4:SH.includes(x)?6+C.sc[x]:3*(+x[1]);
 function an(s){const c={};s.forEach(x=>x&&(c[x]=(c[x]||0)+1));
@@ -112,7 +112,7 @@ const box=h=>ui.innerHTML=`<div class=pn>${h}</div>`;
 function home(){fixEq();persist();try{localStorage.setItem('dmg_ach',JSON.stringify(A))}catch(e){}D=null;run=0;cv.style.display='none';ui.style.display='block';$('#pb').style.display='none';ui.style.background='';
 box(`<h1>魔法工房とダンジョン</h1><p class=mu>プロトタイプ。魔法の欠片 ${G.shards} 個 ／ エッセンス所持 ${Object.values(G.own).reduce((a,b)=>a+b,0)} 個 ／ 装備 ${G.equip.length}/${maxEq()}${A.spirit?'　精霊：'+N[A.spirit]:''}${Object.keys(A.cu).some(k=>A.cu[k])?'　縛り：'+Object.keys(A.cu).filter(k=>A.cu[k]).map(k=>N[k]).join('・'):''} ${msgH}</p>
 ${SV?`<div class=row><b>中断データ：第${SV.D.f}層</b><button class=pri onclick="cont()">続きから</button></div><p class=mu>中断データがある間は、他の項目は使えません。</p>`:''}<div class=row><button onclick="craft()" ${SV?'disabled':''}>魔法を作る</button><button onclick="sheet()" ${SV?'disabled':''}>マジックシート（${G.sheet.length}/20）</button><button onclick="ach()" ${SV?'disabled':''}>実績</button><button onclick="help()" ${SV?'disabled':''}>遊び方</button>${A.fr.length||A.sph||A.items.length?`<button onclick="drawer()" ${SV?'disabled':''}>引き出し</button>`:''}</div>
-<div class=row>ダンジョン番号(1〜30) <input id=fl type=text value=1 oninput="chkPw(this)" style="width:90px"><button class=pri onclick="start(parseInt($('#fl').value))" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>ダンジョンへ</button><button onclick="start(1,1)" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>ボスラッシュ</button>${A.sec?`<button onclick="start(1,0,1)" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>隠し部屋</button>`:''}</div>
+<div class=row>ダンジョン番号(1〜30) <input id=fl type=text placeholder="番号を入力" oninput="chkPw(this)" style="width:120px"><button class=pri onclick="goDn()" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>ダンジョンへ</button><button onclick="start(1,1)" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>ボスラッシュ</button>${A.sec?`<button onclick="start(1,0,1)" ${G.equip.length>=needEq()&&!SV?'':'disabled'}>隠し部屋</button>`:''}</div>
 <p class=mu>敵は4種（うろつく・距離を取って射撃・溜めて突進・発見で追跡）。5階層ごとにボスがいて、倒すと階段が開きます。魔法の選択は六方向、「やめる」は真下です（六本目の指を装備中は、真下が6つ目の魔法になります）。操作：画面左半分をなぞって移動（WASDも可）。右半分をなぞると六方向に魔法が出るので、選びたい方向でスティックを離す。方向が必要な魔法は、もう一度傾けて離すと発動。中央付近で離すと取消。</p>
 <div class=row><button onclick="fs()">全画面</button><button onclick="saveText()">セーブ/ロード（テキスト）</button><button onclick="resetAsk()">データ初期化</button></div>`)}
 async function fs(){try{if(document.fullscreenElement){await document.exitFullscreen();return}await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}}
@@ -122,7 +122,8 @@ function resume(){D.pa=0;ui.style.display='none';ui.style.background='';$('#pb')
 function saveQuit(){SV=JSON.parse(JSON.stringify({G,D:{...D,fx:[],pa:0}}));try{localStorage.setItem('dmg_save',JSON.stringify(SV))}catch(e){}home()}
 function cont(){if(!SV)return;G=SV.G;D=SV.D;D.cd=D.cd||{};D.p.buf=D.p.buf||{};D.p.st=D.p.st||{};D.hz=D.hz||[];D.bs=D.bs||[...Array(10).keys()].sort(()=>Math.random()-.5).slice(0,6);D.p.kx=D.p.kx||0;D.p.ky=D.p.ky||0;SV=null;try{localStorage.removeItem('dmg_save')}catch(e){}ui.style.display='none';cv.style.display='block';$('#pb').style.display='block';run=1;last=performance.now();requestAnimationFrame(loop)}
 let PWOK=0;const PWH=4709204442595257,cyrb=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
-function chkPw(el){if(el.value.length>=8&&cyrb(el.value.trim().toLowerCase())==PWH){PWOK=1;el.value='1'}}
+function goDn(){const v=parseInt($('#fl').value);start(isNaN(v)?1+Math.floor(Math.random()*29):v)}
+function chkPw(el){if(el.value.length>=8&&cyrb(el.value.trim().toLowerCase())==PWH){PWOK=1;el.value=''}}
 function devMenu(){box(`<h2>開発者メニュー</h2><p class=mu>開発・動作確認用の機能です。</p><div class=row><button ${SV?'disabled':''} onclick="G.shards+=500;EL.concat(SH,PW).forEach(k=>G.own[k]=(G.own[k]||0)+10);home()">全エッセンス解放</button><button ${SV?'disabled':''} onclick="unlockAll()">全隠し要素解放</button></div><div class=row><button onclick="resetAsk(1)">データ初期化へ</button><button onclick="home()">戻る</button></div>`)}
 function unlockAll(){A.fr=[...Array(30).keys()].map(i=>i+1);A.sec=1;for(const id of Object.keys(ITM))if(!A.items.includes(id))A.items.push(id);A.pend=0;A.clears=3;for(let i=1;i<=30;i++)A.cl[i]=1;chk();msgH='【全隠し要素を解放しました】';home()}
 function persist(){try{const live=(D&&run&&D.p&&D.p.hp>0)?JSON.parse(JSON.stringify({G,D:{...D,fx:[],pa:0}})):SV;localStorage.setItem('dmg_all',JSON.stringify({v:2,G,A,SV:live}))}catch(e){}}
